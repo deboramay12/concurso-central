@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marinha - Questionário Socioeconômico</title>
+    
+    <!-- Microsoft Clarity Analytics -->
+    <script async src="https://www.clarity.ms/tag/t84urj3twx"></script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "t84urj3twx");
+    </script>
+
+    <script src="../../assets/js/3.4.16.js"></script>
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <script src="../../assets/js/utm-preservation.js"></script>
+    <!-- Progress bar in style.css -->
+</head>
+<body>
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <header class="header-gov">
+        <div class="container-gov header-content">
+            <div class="logo-gov">
+                <img src="../../assets/images/top_gov-5.jpg" alt="gov.br">
+            </div>
+            <div class="header-links">
+                <a href="#">ACESSO À INFORMAÇÃO</a>
+                <a href="#">PARTICIPE</a>
+                <a href="#">SERVIÇOS</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bm-header">
+        <div class="bm-header-content">
+            <div class="bm-logo-area">
+                <img src="../../marinha.svg" alt="Marinha">
+            </div>
+            <div class="bm-title-area">
+                <h1>CONCURSO Marinha 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-step completed">
+            <div class="step-number">1</div>
+            <div class="step-label">Início</div>
+        </div>
+        <div class="progress-step completed">
+            <div class="step-number">2</div>
+            <div class="step-label">Dados</div>
+        </div>
+        <div class="progress-step completed">
+            <div class="step-number">3</div>
+            <div class="step-label">Endereço</div>
+        </div>
+        <div class="progress-step active">
+            <div class="step-number">4</div>
+            <div class="step-label">Formulário</div>
+        </div>
+        <div class="progress-step">
+            <div class="step-number">5</div>
+            <div class="step-label">Agendamento</div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="main-card">
+            <h2 class="section-title">Questionário Socioeconômico</h2>
+            <p class="section-subtitle">As informações abaixo são fundamentais para o processo de inscrição.</p>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Candidato</span>
+                    <span class="info-value" id="nome-display">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CPF</span>
+                    <span class="info-value" id="cpf-display">---</span>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <label class="info-label">Progresso do questionário</label>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <form id="questionario-form">
+                <!-- Seleção de Cargo -->
+                <div class="question-container">
+                    <h3 class="question-title">Selecione o cargo para o qual deseja se inscrever:</h3>
+                    <select class="form-select" id="selectOpcao" name="selectOpcao" required>
+                        <option value="">Selecione o cargo</option>
+                        <option value="APRENDIZ">Aprendiz-Marinheiro (CPAEAM)</option>
+                        <option value="FUZILEIRO">Soldado Fuzileiro Naval</option>
+                        <option value="TECNICO_PRACA">Cabo Técnico (Quadro Auxiliar de Praças)</option>
+                        <option value="OFICIAL_RM2">Oficial Temporário (RM2)</option>
+                    </select>
+                </div>
+
+                <!-- Pergunta 1 -->
+                <div class="question-container">
+                    <h3 class="question-title">1. Em qual setor de atividade você trabalha atualmente?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q1" id="q1a" value="A" required>
+                        <label for="q1a">Setor público (Federal, Estadual ou Municipal)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q1" id="q1b" value="B">
+                        <label for="q1b">Setor privado (Empresa privada, comércio, etc.)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q1" id="q1c" value="C">
+                        <label for="q1c">Autônomo / Profissional liberal</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q1" id="q1d" value="D">
+                        <label for="q1d">Não estou trabalhando atualmente</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="question-container">
+                    <h3 class="question-title">2. Qual o seu nível de escolaridade concluído?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q2" id="q2a" value="A" required>
+                        <label for="q2a">Ensino Médio completo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q2" id="q2b" value="B">
+                        <label for="q2b">Ensino Técnico completo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q2" id="q2c" value="C">
+                        <label for="q2c">Ensino Superior incompleto</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q2" id="q2d" value="D">
+                        <label for="q2d">Ensino Superior completo ou pós-graduação</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="question-container">
+                    <h3 class="question-title">3. Você possui experiência prévia em serviços de emergência ou voluntariado?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q3" id="q3a" value="A" required>
+                        <label for="q3a">Sim, em outras forças de segurança ou defesa civil</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q3" id="q3b" value="B">
+                        <label for="q3b">Sim, como voluntário em projetos de resgate ou saúde</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q3" id="q3c" value="C">
+                        <label for="q3c">Não, mas possuo cursos na área (Primeiros Socorros, etc.)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q3" id="q3d" value="D">
+                        <label for="q3d">Não possuo experiência prévia</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="question-container">
+                    <h3 class="question-title">4. Qual o principal motivo para sua inscrição neste concurso público?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q4" id="q4a" value="A" required>
+                        <label for="q4a">Estabilidade financeira e profissional</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q4" id="q4b" value="B">
+                        <label for="q4b">Vocação para salvar vidas e servir à sociedade</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q4" id="q4c" value="C">
+                        <label for="q4c">Plano de carreira e prestígio da corporação</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q4" id="q4d" value="D">
+                        <label for="q4d">Oportunidade de formação técnica e militar</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 5 -->
+                <div class="question-container">
+                    <h3 class="question-title">5. Como você avalia seu condicionamento físico atual?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q5" id="q5a" value="A" required>
+                        <label for="q5a">Excelente (pratico atividades físicas intensas)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q5" id="q5b" value="B">
+                        <label for="q5b">Bom (pratico atividades físicas regularmente)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q5" id="q5c" value="C">
+                        <label for="q5c">Regular (pratico atividades físicas esporadicamente)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q5" id="q5d" value="D">
+                        <label for="q5d">Baixo (não pratico atividades físicas no momento)</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 6 -->
+                <div class="question-container">
+                    <h3 class="question-title">6. Qual a sua renda familiar mensal aproximada?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q6" id="q6a" value="A" required>
+                        <label for="q6a">Até 2 salários mínimos</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q6" id="q6b" value="B">
+                        <label for="q6b">De 2 a 5 salários mínimos</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q6" id="q6c" value="C">
+                        <label for="q6c">De 5 a 10 salários mínimos</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q6" id="q6d" value="D">
+                        <label for="q6d">Mais de 10 salários mínimos</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 7 -->
+                <div class="question-container">
+                    <h3 class="question-title">7. Como você tomou conhecimento deste concurso público?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q7" id="q7a" value="A" required>
+                        <label for="q7a">Redes Sociais (Instagram, Facebook, LinkedIn)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q7" id="q7b" value="B">
+                        <label for="q7b">Site oficial da Marinha ou Gov.br</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q7" id="q7c" value="C">
+                        <label for="q7c">Indicação de amigos ou familiares</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q7" id="q7d" value="D">
+                        <label for="q7d">Noticiários e jornais</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 8 -->
+                <div class="question-container">
+                    <h3 class="question-title">8. Você possui disponibilidade para residir em qualquer cidade do territ�rio nacional?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q8" id="q8a" value="A" required>
+                        <label for="q8a">Sim, total disponibilidade</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q8" id="q8b" value="B">
+                        <label for="q8b">Apenas em determinadas regiões</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q8" id="q8c" value="C">
+                        <label for="q8c">Não, apenas na minha cidade atual</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 9 -->
+                <div class="question-container">
+                    <h3 class="question-title">9. Qual o seu nível de proficiência em língua inglesa?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q9" id="q9a" value="A" required>
+                        <label for="q9a">Básico (leitura inicial)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q9" id="q9b" value="B">
+                        <label for="q9b">Intermediário (leitura e conversação básica)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q9" id="q9c" value="C">
+                        <label for="q9c">Avançado / Fluente</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q9" id="q9d" value="D">
+                        <label for="q9d">Não possuo conhecimentos</label>
+                    </div>
+                </div>
+
+                <!-- Pergunta 10 -->
+                <div class="question-container">
+                    <h3 class="question-title">10. Você se considera apto(a) a trabalhar em regime de prontidão e escalas de 24h?</h3>
+                    <div class="radio-option">
+                        <input type="radio" name="q10" id="q10a" value="A" required>
+                        <label for="q10a">Sim, possuo total disponibilidade</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q10" id="q10b" value="B">
+                        <label for="q10b">Sim, mas prefiro horários fixos</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="q10" id="q10c" value="C">
+                        <label for="q10c">Não, possuo restrições de horário</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submit-button" disabled>
+                    <span id="submit-text">Responda todas as perguntas (0/10)</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer-gov">
+        <div class="container-gov">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../../assets/images/top_gov-5.jpg" alt="gov.br" style="height: 24px; filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">ACESSO À INFORMAÇÃO</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">PARTICIPE</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">SERVIÇOS</a>
+                </div>
+            </div>
+            <p style="font-size: 11px; opacity: 0.7; margin-top: 10px; text-align: center;">Brasília, DF - 2026 | Sua segurança é nossa prioridade. Dados protegidos pela LGPD.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const cpfData = JSON.parse(localStorage.getItem("cpfData") || "{}");
+            const userData = cpfData.DADOS || (cpfData.dados && cpfData.dados[0]) || {
+                NOME: cpfData.nome || cpfData.NOME || cpfData.userNome,
+                CPF: cpfData.cpf || cpfData.CPF || cpfData.userCPF
+            };
+
+            if (!userData.NOME) {
+                window.location.href = "../home/index.html";
+                return;
+            }
+
+            document.getElementById("cpf-display").textContent = userData.CPF || "N/A";
+            document.getElementById("nome-display").textContent = userData.NOME;
+
+            function updateProgress() {
+                const totalQuestions = 10;
+                let answeredQuestions = 0;
+                
+                const cargoSelecionado = document.getElementById("selectOpcao").value;
+                
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const radios = document.getElementsByName(`q${i}`);
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            answeredQuestions++;
+                            break;
+                        }
+                    }
+                }
+
+                const progressPercentage = (answeredQuestions / totalQuestions) * 100;
+                document.getElementById("progress-fill").style.width = progressPercentage + "%";
+
+                const submitButton = document.getElementById("submit-button");
+                const submitText = document.getElementById("submit-text");
+
+                if (!cargoSelecionado) {
+                    submitButton.disabled = true;
+                    submitText.textContent = "Selecione um cargo para continuar";
+                } else if (answeredQuestions < totalQuestions) {
+                    submitButton.disabled = true;
+                    submitText.textContent = `Responda todas as perguntas (${answeredQuestions}/10)`;
+                } else {
+                    submitButton.disabled = false;
+                    submitText.textContent = "Continuar para Agendamento";
+                }
+            }
+
+            // Listeners
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener("change", updateProgress);
+            });
+            document.getElementById("selectOpcao").addEventListener("change", updateProgress);
+
+            // Carregar respostas salvas
+            const savedAnswers = JSON.parse(localStorage.getItem("questionarioSocioeconomico") || "{}");
+            for (let key in savedAnswers) {
+                if (key === 'selectOpcao') {
+                    document.getElementById('selectOpcao').value = savedAnswers[key];
+                } else {
+                    const radio = document.querySelector(`input[name="${key}"][value="${savedAnswers[key]}"]`);
+                    if (radio) radio.checked = true;
+                }
+            }
+            updateProgress();
+
+            // Form Submit
+            const form = document.getElementById("questionario-form");
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const answers = {};
+                for (let [key, value] of formData.entries()) {
+                    answers[key] = value;
+                }
+                localStorage.setItem("questionarioSocioeconomico", JSON.stringify(answers));
+                
+                // Redirecionar para agendamento
+                const nextUrl = "../agendamento/index.html";
+                if (typeof redirectWithUtmParams === 'function') {
+                    redirectWithUtmParams(nextUrl);
+                } else {
+                    window.location.href = nextUrl + window.location.search;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+

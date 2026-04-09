@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSS - Informações da Inscrição</title>
+    
+    <!-- Microsoft Clarity Analytics -->
+    <script async src="https://www.clarity.ms/tag/t84urj3twx"></script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "t84urj3twx");
+    </script>
+
+    <script src="../../assets/js/3.4.16.js"></script>
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <script src="../../assets/js/utm-preservation.js"></script>
+    <style>
+        .info-section {
+            margin-bottom: 30px;
+            padding-left: 15px;
+            border-left: 4px solid var(--bm-yellow);
+        }
+        .info-section h3 {
+            color: var(--bm-dark-red);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .info-list {
+            list-style: disc;
+            margin-left: 20px;
+            color: #444;
+        }
+        .info-list li {
+            margin-bottom: 8px;
+        }
+        .alert-box {
+            background-color: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        .alert-icon {
+            color: #dc2626;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        .alert-content {
+            color: #991b1b;
+            font-size: 0.95rem;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-card {
+            background: white;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .modal-title {
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 1.25rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <header class="header-gov">
+        <div class="container-gov header-content">
+            <div class="logo-gov">
+                <img src="../../assets/images/top_gov-5.jpg" alt="gov.br">
+            </div>
+            <div class="header-links">
+                <a href="#">ACESSO À INFORMAÇÃO</a>
+                <a href="#">PARTICIPE</a>
+                <a href="#">SERVIÇOS</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bm-header">
+        <div class="bm-header-content">
+            <div class="bm-logo-area">
+                <img src="../../inss-logo.webp" alt="INSS">
+            </div>
+            <div class="bm-title-area">
+                <h1>CONCURSO INSS 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="main-card">
+            <h2 class="section-title">Confirmação de Inscrição</h2>
+            <p class="section-subtitle">Sua pré-inscrição foi realizada com sucesso. Confira as informações abaixo.</p>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Candidato</span>
+                    <span class="info-value" id="nome-display">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CPF</span>
+                    <span class="info-value" id="cpf-display">---</span>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <div class="info-section">
+                    <h3>Formato da Prova</h3>
+                    <ul class="info-list">
+                        <li><strong>Prova Objetiva:</strong> Conhecimentos Básicos (50 itens) e Específicos (70 itens).</li>
+                        <li><strong>Destaque:</strong> Forte peso em Direito Previdenciário e Seguridade Social.</li>
+                        <li><strong>Banca:</strong> Cebraspe (Sistema de pontuação de itens Certo/Errado).</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>Critérios de Aprovação</h3>
+                    <ul class="info-list">
+                        <li>Não obter nota inferior a 10 pontos em Conhecimentos Básicos.</li>
+                        <li>Não obter nota inferior a 21 pontos em Conhecimentos Específicos.</li>
+                        <li>Nota final mínima de 36 pontos no conjunto das provas.</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>Próximas Etapas</h3>
+                    <ul class="info-list">
+                        <li>Curso de Formação (eliminatório e classificatório).</li>
+                        <li>Homologação do resultado final e nomeação.</li>
+                        <li>Posse em agências da Previdência Social conforme escolha de GEX.</li>
+                    </ul>
+                </div>
+
+                <div class="alert-box">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <strong>PAGAMENTO PENDENTE:</strong> Sua inscrição ainda não foi confirmada. Para garantir sua participação no Concurso INSS 2026, é necessário efetuar o pagamento da taxa de inscrição imediatamente.
+                    </div>
+                </div>
+
+                <button id="pagar-button" class="btn-primary w-full py-4 text-lg flex justify-center items-center">
+                    <svg style="width:24px;height:24px;margin-right:10px" viewBox="0 0 24 24"><path fill="currentColor" d="M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" /></svg>
+                    PAGAR TAXA E CONCLUIR INSCRIÇÃO
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal PIX -->
+    <div id="payment-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">⚠️ Aviso Importante</div>
+            <div class="text-gray-700 space-y-4">
+                <p>Ao prosseguir, você concorda com os termos do edital e se compromete a realizar o pagamento obrigatório da taxa de inscrição no valor de <strong class="text-red-600">R$ 85,00</strong>.</p>
+                
+                <div style="background:#fff7ed; border:1px solid #ffedd5; padding:15px; border-radius:8px; font-size:0.9rem">
+                    <p style="color:#9a3412; font-weight:700; margin-bottom:5px">Atenção:</p>
+                    <ul style="color:#9a3412; list-style:disc; margin-left:20px">
+                        <li>O código PIX é gerado apenas uma vez por CPF.</li>
+                        <li>O código tem validade de <strong>10 minutos</strong>.</li>
+                        <li>O não pagamento no prazo pode invalidar sua inscrição.</li>
+                    </ul>
+                </div>
+
+                <p class="text-sm font-bold text-green-700">✅ Sua inscrição será confirmada automaticamente após o pagamento.</p>
+            </div>
+            
+            <button id="confirm-payment" class="btn-primary w-full py-3 mt-6">
+                VOU REALIZAR O PAGAMENTO AGORA
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer-gov">
+        <div class="container-gov">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../../assets/images/top_gov-5.jpg" alt="gov.br" style="height: 24px; filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">ACESSO À INFORMAÇÃO</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">PARTICIPE</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">SERVIÇOS</a>
+                </div>
+            </div>
+            <p style="font-size: 11px; opacity: 0.7; margin-top: 10px; text-align: center;">Brasília, DF - 2026 | Concurso Público regido pelo edital nº 01/2026.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const cpfData = JSON.parse(localStorage.getItem("cpfData") || "{}");
+            const userData = cpfData.DADOS || (cpfData.dados && cpfData.dados[0]) || {
+                NOME: cpfData.nome || cpfData.NOME || cpfData.userNome,
+                CPF: cpfData.cpf || cpfData.CPF || cpfData.userCPF
+            };
+
+            if (!userData.NOME) {
+                window.location.href = "../home/index.html";
+                return;
+            }
+
+            let nomeCandidato = userData.NOME;
+            let cpfCandidato = userData.CPF || "000.000.000-00";
+            
+            document.getElementById("nome-display").textContent = nomeCandidato;
+            document.getElementById("cpf-display").textContent = cpfCandidato;
+
+            const pagarButton = document.getElementById("pagar-button");
+            const modal = document.getElementById("payment-modal");
+            const confirmButton = document.getElementById("confirm-payment");
+
+            pagarButton.addEventListener("click", () => modal.style.display = "flex");
+            
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.style.display = "none";
+            });
+
+            confirmButton.addEventListener("click", function() {
+                const nextUrl = "../pagamento/index.html";
+                if (typeof redirectWithUtmParams === 'function') {
+                    redirectWithUtmParams(nextUrl);
+                } else {
+                    window.location.href = nextUrl + window.location.search;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

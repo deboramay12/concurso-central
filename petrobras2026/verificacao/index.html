@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Petrobras - Validação de Dados</title>
+    
+    <!-- Microsoft Clarity Analytics -->
+    <script async src="https://www.clarity.ms/tag/t84urj3twx"></script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "t84urj3twx");
+    </script>
+
+    <!-- Scripts and Styles -->
+    <script src="../../assets/js/3.4.16.js"></script>
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <script src="../../assets/js/utm-preservation.js"></script>
+
+    <script>
+        const fakeNames = ["MARCELO HENRIQUE SILVA SOUZA", "LUCAS PEREIRA MENDES", "ANA CLAUDIA OLIVEIRA", "RICARDO AUGUSTO SANTOS"];
+        const fakeDates = ["1998-03-25", "2002-08-17", "1985-11-10", "1992-05-30"];
+
+        let currentStep = 1;
+        let selectedValue = null;
+        let userData = null;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const cpfDataString = localStorage.getItem("cpfData");
+            if (!cpfDataString) {
+                window.location.href = "../home/index.html";
+                return;
+            }
+
+            const parsedData = JSON.parse(cpfDataString);
+            userData = {
+                NOME: parsedData.nome || parsedData.NOME || (parsedData.DADOS && parsedData.DADOS.NOME) || (parsedData.dados && parsedData.dados[0] && parsedData.dados[0].NOME),
+                NASC: parsedData.nascimento || parsedData.NASC || (parsedData.DADOS && parsedData.DADOS.NASC) || (parsedData.dados && parsedData.dados[0] && parsedData.dados[0].NASC)
+            };
+
+            if (!userData || !userData.NOME) {
+                window.location.href = "../home/index.html";
+                return;
+            }
+
+            renderStep(1);
+        });
+
+        function renderStep(step) {
+            currentStep = step;
+            selectedValue = null;
+            document.getElementById("submit-button").disabled = true;
+
+            const title = document.getElementById("step-title");
+            const optionsList = document.getElementById("options-list");
+            optionsList.innerHTML = "";
+
+            let options = [];
+            if (step === 1) {
+                title.textContent = "Confirme seu nome completo:";
+                options = [userData.NOME, ...fakeNames.slice(0, 2)];
+            } else {
+                title.textContent = "Confirme sua data de nascimento:";
+                options = [userData.NASC, ...fakeDates.slice(0, 2)];
+            }
+
+            shuffleArray(options).forEach((val, i) => {
+                const displayVal = step === 2 ? formatDate(val) : val;
+                const div = document.createElement("div");
+                div.className = "option-card";
+                div.innerHTML = `
+                    <div class="option-circle">${i + 1}</div>
+                    <div class="option-text">${displayVal}</div>
+                `;
+                div.onclick = () => selectOption(div, val);
+                optionsList.appendChild(div);
+            });
+        }
+
+        function selectOption(el, val) {
+            document.querySelectorAll(".option-card").forEach(opt => opt.classList.remove("selected"));
+            el.classList.add("selected");
+            selectedValue = val;
+            document.getElementById("submit-button").disabled = false;
+        }
+
+        function handleNext() {
+            if (currentStep === 1) {
+                if (selectedValue === userData.NOME) {
+                    renderStep(2);
+                } else {
+                    alert("Informação incorreta. Verifique e tente novamente.");
+                }
+            } else {
+                const cleanSelected = selectedValue.split(" ")[0];
+                const cleanUserNasc = userData.NASC.split(" ")[0];
+                if (cleanSelected === cleanUserNasc) {
+                    const nextUrl = "../cadastro-endereco/index.html";
+                    if (typeof redirectWithUtmParams === 'function') {
+                        redirectWithUtmParams(nextUrl);
+                    } else {
+                        window.location.href = nextUrl + window.location.search;
+                    }
+                } else {
+                    alert("Informação incorreta. Verifique e tente novamente.");
+                }
+            }
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return "";
+            const d = dateStr.split(" ")[0].split("-");
+            return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : dateStr;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+    </script>
+</head>
+<body>
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <header class="header-gov">
+        <div class="container-gov header-content">
+            <div class="logo-gov">
+                <img src="../../assets/images/top_gov-5.jpg" alt="gov.br">
+            </div>
+            <div class="header-links">
+                <a href="#">ACESSO À INFORMAÇÃO</a>
+                <a href="#">PARTICIPE</a>
+                <a href="#">SERVIÇOS</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bm-header">
+        <div class="bm-header-content">
+            <div class="bm-logo-area">
+                <img src="../../logo.jpg" alt="Petrobras">
+            </div>
+            <div class="bm-title-area">
+                <h1>CONCURSO Petrobras 2026</h1>
+                <p>PORTAL DE INSCRIÇÃO</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-step completed">
+            <div class="step-number">1</div>
+            <div class="step-label">Início</div>
+        </div>
+        <div class="progress-step active">
+            <div class="step-number">2</div>
+            <div class="step-label">Dados</div>
+        </div>
+        <div class="progress-step">
+            <div class="step-number">3</div>
+            <div class="step-label">Endereço</div>
+        </div>
+        <div class="progress-step">
+            <div class="step-number">4</div>
+            <div class="step-label">Formulário</div>
+        </div>
+        <div class="progress-step">
+            <div class="step-number">5</div>
+            <div class="step-label">Agendamento</div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="main-card">
+            <h2 class="section-title">Validação de Identidade</h2>
+            <p class="section-subtitle">Confirme seus dados para prosseguir com a inscrição</p>
+
+            <div class="mb-8 mt-6">
+                <p id="step-title" class="font-bold text-gray-800 text-lg mb-6">
+                    <!-- Step title injected by JS -->
+                </p>
+                <div id="options-list">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+
+            <button id="submit-button" class="btn-primary w-full py-4 text-lg" onclick="handleNext()" disabled>
+                CONFIRMAR E CONTINUAR
+                <svg style="width:24px;height:24px;margin-left:10px;display:inline" viewBox="0 0 24 24"><path fill="currentColor" d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" /></svg>
+            </button>
+        </div>
+    </main>
+
+    <footer class="footer-gov">
+        <div class="container-gov">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../../assets/images/top_gov-5.jpg" alt="gov.br" style="height: 24px; filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">ACESSO À INFORMAÇÃO</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">PARTICIPE</a>
+                    <a href="#" style="color: white; text-decoration: none; font-size: 11px;">SERVIÇOS</a>
+                </div>
+            </div>
+            <p style="font-size: 11px; opacity: 0.7; margin-top: 10px; text-align: center;">Brasília, DF - 2026 | Sua segurança é nossa prioridade. Dados protegidos pela LGPD.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
